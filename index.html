@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tearsheet — Forensic SEO & Competitor Growth Teardown</title>
+  <meta name="description" content="X-ray any website's technical SEO, marketing funnel, tech stack, and conversion leaks in 8 seconds. Free, no signup required." />
+  <meta property="og:title" content="Tearsheet — Forensic SEO & Competitor Growth Teardown" />
+  <meta property="og:description" content="Paste a URL or HTML. Dissect technical SEO, messaging hierarchy, pixels, and conversion leaks into one exportable scorecard." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h20v24l-4-2.5-3 2.5-3-2.5-3 2.5-3-2.5L6 27V3z' fill='%23F6F4EF' stroke='%23141413' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cline x1='9' y1='10' x2='23' y2='10' stroke='%23D9381E' stroke-width='2.8' stroke-linecap='round'/%3E%3Cline x1='9' y1='16' x2='19' y2='16' stroke='%23141413' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='9' y1='20.5' x2='21' y2='20.5' stroke='%23141413' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --border: #DDD7CB;
+      --border-strong: #141413;
+      --text: #141413;
+      --muted: #57534E;
+      --accent: #D9381E;
+      --accent-hover: #B82B14;
+      --pass: #157347;
+      --pass-bg: #E8F5EE;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --fail: #C81E1E;
+      --fail-bg: #FDE8E8;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--border); background: rgba(246, 244, 239, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 40; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-badge { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); background: var(--surface); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-link { font-size: 0.86rem; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; background: none; border: none; font-family: inherit; }
+    .nav-link:hover { color: var(--text); background: var(--surface-alt); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; border-radius: 6px; padding: 10px 18px; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ink { background: var(--text); color: #fff; }
+    .btn-ink:hover { background: #2B2A28; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--text); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+    /* Hero */
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--border); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.45rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 16px; max-width: 820px; font-weight: 600; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { font-size: 1.08rem; line-height: 1.55; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+
+    /* Input Box */
+    .audit-box { background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 18px; box-shadow: 4px 4px 0 rgba(20,20,19,0.08); }
+    .mode-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tabs-left { display: flex; gap: 6px; }
+    .tab-btn { font-family: var(--font-mono); font-size: 0.78rem; padding: 6px 12px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; font-weight: 500; }
+    .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .url-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .url-input { flex: 1; min-width: 240px; padding: 13px 15px; font-size: 0.98rem; font-family: var(--font-mono); border: 1.5px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); outline: none; }
+    .url-input:focus { border-color: var(--text); background: #fff; }
+    textarea.html-input { width: 100%; min-height: 130px; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.82rem; border: 1.5px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); resize: vertical; outline: none; }
+    textarea.html-input:focus { border-color: var(--text); background: #fff; }
+    .samples-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+    .sample-chip { font-family: var(--font-mono); font-size: 0.76rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; transition: all 0.12s; }
+    .sample-chip:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
+    .trust-strip { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 0.8rem; color: var(--muted); }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+    .status-bar { margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 0.86rem; display: none; }
+    .status-bar.info { display: block; background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .status-bar.error { display: block; background: var(--warn-bg); color: var(--warn); border: 1px solid #F59E0B; }
+
+    /* Results */
+    #results { padding: 36px 0 48px; display: none; }
+    .dossier-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 2px solid var(--text); }
+    .dossier-url { font-family: var(--font-mono); font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; word-break: break-all; }
+    .dossier-title { font-family: var(--font-display); font-size: 1.9rem; margin: 0; font-weight: 600; }
+    .dossier-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Scorecards Grid */
+    .scores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .score-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; position: relative; }
+    .score-card.highlight { border: 1.5px solid var(--text); }
+    .score-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+    .score-value-row { display: flex; align-items: baseline; gap: 10px; }
+    .score-num { font-family: var(--font-display); font-size: 2.7rem; font-weight: 600; line-height: 1; }
+    .score-grade { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; }
+    .grade-good { background: var(--pass-bg); color: var(--pass); }
+    .grade-mid { background: var(--warn-bg); color: var(--warn); }
+    .grade-bad { background: var(--fail-bg); color: var(--fail); }
+    .score-meta { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+    /* Callouts */
+    .callouts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 20px; }
+    .callout.steal { border-left-color: var(--pass); }
+    .callout-kicker { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 6px; color: var(--accent); }
+    .callout.steal .callout-kicker { color: var(--pass); }
+    .callout-text { font-size: 0.96rem; line-height: 1.5; margin: 0; font-weight: 500; }
+
+    /* Two-Column Audit Sections */
+    .audit-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 22px; margin-bottom: 28px; }
+    @media (max-width: 520px) { .audit-columns { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .panel-head { padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: space-between; align-items: center; }
+    .panel-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; margin: 0; }
+    .panel-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .check-list { list-style: none; margin: 0; padding: 0; }
+    .check-item { padding: 12px 18px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: start; font-size: 0.88rem; }
+    .check-item:last-child { border-bottom: none; }
+    .pill { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; text-align: center; }
+    .pill-pass { background: var(--pass-bg); color: var(--pass); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-fail { background: var(--fail-bg); color: var(--fail); }
+    .check-name { font-weight: 600; margin-bottom: 2px; }
+    .check-detail { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+
+    /* Tech Stack Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px; }
+    .chip { font-family: var(--font-mono); font-size: 0.76rem; padding: 5px 10px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); }
+    .chip.detected { background: var(--pass-bg); border-color: #A7F3D0; color: var(--pass); font-weight: 600; }
+
+    /* Competitor Compare */
+    .compare-box { background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: 8px; padding: 20px; margin-bottom: 28px; display: none; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+    .compare-table th, .compare-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .compare-table th { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; color: var(--muted); }
+
+    /* Upsell & Affiliate Banner */
+    .monetize-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: 28px; }
+    @media (max-width: 780px) { .monetize-grid { grid-template-columns: 1fr; } }
+    .pro-card { background: var(--text); color: #F6F4EF; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .pro-card h3 { font-family: var(--font-display); font-size: 1.55rem; margin: 0 0 8px; font-weight: 500; }
+    .pro-card p { color: #CFCBC2; font-size: 0.92rem; line-height: 1.55; margin: 0; }
+    .pro-price { font-family: var(--font-mono); font-size: 1.15rem; color: #FDE68A; margin-top: 8px; }
+    .partner-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+    .partner-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+    .partner-list { display: flex; flex-direction: column; gap: 10px; }
+    .partner-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; background: var(--bg); }
+    .partner-item:hover { border-color: var(--text); background: #fff; }
+    .partner-name { font-weight: 600; font-size: 0.88rem; }
+    .partner-desc { font-size: 0.78rem; color: var(--muted); }
+
+    /* Embed & Portfolio */
+    .section { padding: 40px 0; border-top: 1px solid var(--border); }
+    .section-title { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 10px; }
+    .code-box { background: var(--text); color: #E5E7EB; font-family: var(--font-mono); font-size: 0.78rem; padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
+    .portfolio-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+    .portfolio-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-decoration: none; transition: border-color 0.15s; }
+    .portfolio-item:hover { border-color: var(--accent); }
+    .portfolio-item strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
+    .portfolio-item span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; font-size: 0.82rem; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20,20,19,0.62); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1.5px solid var(--text); border-radius: 10px; max-width: 520px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal h3 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 10px; }
+    .modal p { font-size: 0.9rem; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+    .modal ul { margin: 0 0 18px; padding-left: 18px; font-size: 0.88rem; line-height: 1.65; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    @media print {
+      header, .hero, .dossier-actions, .monetize-grid, .section, footer, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      #results { display: block !important; padding: 0; }
+      .panel, .score-card, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M6 3h20v24l-4-2.5-3 2.5-3-2.5-3 2.5-3-2.5L6 27V3z" fill="#F6F4EF" stroke="#141413" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="9" y1="10" x2="23" y2="10" stroke="#D9381E" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="9" y1="16" x2="19" y2="16" stroke="#141413" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="9" y1="20.5" x2="21" y2="20.5" stroke="#141413" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Tearsheet</span>
+        <span class="brand-badge">SEO + Growth</span>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-link" id="openRubricBtn" type="button">26 Checks</button>
+        <a class="nav-link" href="#embed">Embed Badge</a>
+        <button class="btn btn-ink btn-sm" id="openProBtn" type="button">Deep Teardown — £29</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 2-in-1 Technical SEO + Competitor Funnel X-Ray</div>
+        <h1>X-ray any competitor’s <em>SEO &amp; growth funnel</em> in 8 seconds.</h1>
+        <p class="hero-sub">Paste any URL or raw page HTML. Tearsheet dissects technical SEO, messaging clarity, tracking pixels, pricing signals, and conversion leaks into one exportable dossier—100% in your browser.</p>
+
+        <div class="audit-box">
+          <div class="mode-tabs">
+            <div class="tabs-left">
+              <button class="tab-btn active" data-mode="url" type="button">1. Audit Live URL</button>
+              <button class="tab-btn" data-mode="html" type="button">2. Paste HTML (100% Offline)</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);">No signup · Zero tracking</span>
+          </div>
+
+          <form id="urlForm">
+            <div class="url-row">
+              <input id="urlInput" class="url-input" type="text" placeholder="https://example.com" aria-label="Website URL to audit" autocomplete="off" />
+              <button class="btn btn-primary" id="runUrlBtn" type="submit">Run Free Teardown →</button>
+            </div>
+          </form>
+
+          <form id="htmlForm" style="display:none;">
+            <input id="htmlLabelInput" class="url-input" style="width:100%;margin-bottom:10px;" type="text" placeholder="Site label (e.g. https://competitor.com)" />
+            <textarea id="htmlInput" class="html-input" placeholder="Press Ctrl+U (or Cmd+Option+U) on any website, copy the HTML source, and paste it here..."></textarea>
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary" type="submit">Analyze Pasted HTML →</button>
+            </div>
+          </form>
+
+          <div id="statusBar" class="status-bar" role="status"></div>
+
+          <div class="samples-row">
+            <span>Instant live samples:</span>
+            <button class="sample-chip" data-sample="stripe" type="button">stripe.com (SaaS)</button>
+            <button class="sample-chip" data-sample="linear" type="button">linear.app (DevTool)</button>
+            <button class="sample-chip" data-sample="trades" type="button">uk-plumber.example (Local SMB)</button>
+          </div>
+
+          <div class="trust-strip">
+            <span>✓ 14 Technical SEO checks</span>
+            <span>✓ 12 Marketing &amp; Funnel checks</span>
+            <span>✓ Side-by-side Competitor Diff</span>
+            <span>✓ Markdown, PDF &amp; Roast Card PNG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="container">
+        <div class="dossier-header">
+          <div>
+            <div class="dossier-url" id="resUrl"></div>
+            <h2 class="dossier-title" id="resTitle">Forensic Teardown Dossier</h2>
+          </div>
+          <div class="dossier-actions">
+            <button class="btn btn-outline btn-sm" id="saveCompareBtn" type="button">Pin for Competitor Diff</button>
+            <button class="btn btn-outline btn-sm" id="downloadCardBtn" type="button">Download Roast Card (PNG)</button>
+            <button class="btn btn-outline btn-sm" id="copyMdBtn" type="button">Copy Markdown</button>
+            <button class="btn btn-ink btn-sm" id="printPdfBtn" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div id="compareBox" class="compare-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-family:var(--font-display);font-size:1.15rem;">Side-by-Side Competitor Comparison</strong>
+            <button class="btn btn-outline btn-sm" id="clearCompareBtn" type="button">Clear Pinned Site</button>
+          </div>
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+
+        <div class="scores-grid" id="scoresGrid"></div>
+        <div class="callouts-grid" id="calloutsGrid"></div>
+
+        <div class="audit-columns">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Technical SEO Anatomy</h3>
+              <span class="panel-count" id="seoCount"></span>
+            </div>
+            <ul class="check-list" id="seoList"></ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Marketing &amp; Funnel Teardown</h3>
+              <span class="panel-count" id="mktCount"></span>
+            </div>
+            <ul class="check-list" id="mktList"></ul>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-head">
+            <h3 class="panel-title">Detected Growth Stack, Pixels &amp; Channels</h3>
+            <span class="panel-count" id="stackCount"></span>
+          </div>
+          <div class="chips" id="stackChips"></div>
+        </div>
+
+        <div class="monetize-grid">
+          <div class="pro-card">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#FDE68A;margin-bottom:8px;">Paid Upgrade · 24h Turnaround</div>
+              <h3>Want a full 3-Competitor Deep Teardown?</h3>
+              <p>We audit your site + 3 named rivals: paid ad libraries, organic keyword gaps, pricing-page psychology, and a prioritised 14-day fix plan delivered as a clean PDF + action checklist.</p>
+              <div class="pro-price">£29 one-off · No subscription</div>
+            </div>
+            <div>
+              <button class="btn btn-primary" id="openProBtn2" type="button">Request £29 Deep Teardown →</button>
+            </div>
+          </div>
+
+          <div class="partner-card" id="partnerSlot">
+            <div class="partner-label">Recommended Growth Stack (Partner / Affiliate Links)</div>
+            <div class="partner-list">
+              <a class="partner-item" href="https://plausible.io/" target="_blank" rel="noopener sponsored">
+                <div><div class="partner-name">Plausible Analytics</div><div class="partner-desc">Lightweight, cookieless EU/UK web analytics</div></div>
+                <span>↗</span>
+              </a>
+              <a class="partner-item" href="https://pages.cloudflare.com/" target="_blank" rel="noopener sponsored">
+                <div><div class="partner-name">Cloudflare Pages</div><div class="partner-desc">Free global CDN &amp; instant static deploys</div></div>
+                <span>↗</span>
+              </a>
+              <a class="partner-item" href="https://ahrefs.com/webmaster-tools" target="_blank" rel="noopener sponsored">
+                <div><div class="partner-name">Ahrefs Webmaster Tools</div><div class="partner-desc">Free backlink &amp; keyword monitoring for owners</div></div>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="embed">
+      <div class="container">
+        <h2 class="section-title">Free Embeddable Audit Badge</h2>
+        <p style="color:var(--muted);margin:0 0 14px;max-width:640px;font-size:0.92rem;">Running an agency blog or indie build log? Embed a clean Tearsheet link so readers can X-ray their own sites in one click.</p>
+        <div class="code-box" id="embedCode">&lt;a href="https://evanturner557-del.github.io/tearsheet/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #141413;border-radius:4px;background:#F6F4EF;color:#141413;font:600 12px/1 monospace;text-decoration:none;"&gt;Audited with Tearsheet ↗&lt;/a&gt;</div>
+        <button class="btn btn-outline btn-sm" id="copyEmbedBtn" style="margin-top:10px;" type="button">Copy Embed Snippet</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">More Free Tools from Our Studio</h2>
+        <div class="portfolio-bar">
+          <a class="portfolio-item" href="https://evanturner557-del.github.io/kerf-cad/" target="_blank" rel="noopener">
+            <strong>Kerf — Browser 3D &amp; Laser CAD</strong>
+            <span>Offline Tinkercad alternative with 1-click starter templates &amp; STL/SVG export.</span>
+          </a>
+          <a class="portfolio-item" href="https://fetebell.pages.dev/" target="_blank" rel="noopener">
+            <strong>Fetebell — Village Hall Websites</strong>
+            <span>Free 30-point website checklist &amp; £19 site check for UK halls and clubs.</span>
+          </a>
+          <a class="portfolio-item" href="https://toftwell.pages.dev/" target="_blank" rel="noopener">
+            <strong>Toftwell — UK Call Answering</strong>
+            <span>AI call answering for UK tradespeople. Listen to the live demo call.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Tearsheet</strong> · Independent UK Sole Trader Studio · Runs 100% client-side, zero user URL storage.</div>
+      <div>
+        Inspired by open-source MIT projects <a href="./LICENSES/MIT-ATTRIBUTION.txt">jev-seo &amp; reverse-engineer-marketing (Credits &amp; Licences)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pro Modal -->
+  <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal">
+      <h3 id="proModalTitle">Deep 3-Competitor Teardown — £29</h3>
+      <p>Upgrade from the free 1-page browser X-ray to a full forensic dossier covering your site and up to 3 competitors:</p>
+      <ul>
+        <li>Full technical SEO + Core Web Vitals &amp; crawl-budget audit</li>
+        <li>Competitor ad-library, positioning &amp; pricing-page breakdown</li>
+        <li>Prioritised 14-day quick-win checklist (PDF + Markdown)</li>
+        <li>Delivered by email within 24 working hours · One-off £29</li>
+      </ul>
+      <p style="font-size:0.82rem;background:var(--bg);padding:10px 12px;border-radius:6px;border:1px solid var(--border);">
+        <strong>Instant Order:</strong> Click below to send your site URL + 3 rival URLs. We confirm availability first and send your Stripe checkout link—no charge until we confirm.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closeProBtn" type="button">Close</button>
+        <a class="btn btn-primary" id="proMailtoBtn" href="mailto:evanturner557@gmail.com?subject=Tearsheet%20%C2%A329%20Deep%20Teardown%20Request&body=My%20Website%20URL%3A%20%0ACompetitor%201%3A%20%0ACompetitor%202%3A%20%0ACompetitor%203%3A%20">Request £29 Teardown →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rubric Modal -->
+  <div class="modal-backdrop" id="rubricModal" role="dialog" aria-modal="true" aria-labelledby="rubricModalTitle">
+    <div class="modal">
+      <h3 id="rubricModalTitle">Transparent 26-Point Scoring Rubric</h3>
+      <p>No black-box AI guesses. Every score is computed deterministically in your browser:</p>
+      <ul>
+        <li><strong>Technical SEO (14 checks):</strong> Title length, Meta description, Single H1, H2/H3 structure, Canonical URL, Viewport, HTML lang, Open Graph, Twitter Card, Image alt coverage, JSON-LD Schema, Link balance, HTTPS hygiene, Script weight.</li>
+        <li><strong>Marketing &amp; Funnel (12 checks):</strong> Hero headline clarity, CTA count &amp; action verbs, Readability score, Pricing transparency, Trust/social proof signals, Lead capture form, Analytics/pixel instrumentation, Social channels, Contact/legal trust, Value-prop word ratio, Mobile CTA readiness, Funnel depth.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-ink" id="closeRubricBtn" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="roastCanvas" width="1200" height="630" style="display:none;"></canvas>
+  <script src="./app.js"></script>
+</body>
+</html>
