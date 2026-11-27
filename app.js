@@ -25,8 +25,6 @@
           <h2>Unified platform for global payments</h2>
           <p>Transparent pay-as-you-go pricing starting at 1.5% + 20p per card charge. 99.999% uptime SLA and PCI Level 1 security certification.</p>
           <img src="hero.png" alt="Stripe checkout dashboard"><img src="cards.png" alt="Global payment methods">
-          <h3>Customer stories</h3>
-          <p>"Stripe helped us expand to 35 countries in two weeks with zero engineering headaches." — Verified Enterprise Customer Review</p>
           <form><input type="email" placeholder="Work email"><button type="submit">Get started</button></form>
         </main>
         <footer><a href="https://x.com/stripe">X</a><a href="https://linkedin.com/company/stripe">LinkedIn</a><a href="https://github.com/stripe">GitHub</a><a href="/privacy">Privacy</a></footer>
