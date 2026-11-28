@@ -584,6 +584,5 @@
     $(closeId).addEventListener('click', () => $(modalId).classList.remove('open'));
     $(modalId).addEventListener('click', (e) => { if (e.target === $(modalId)) $(modalId).classList.remove('open'); });
   };
-  bindModal(['openProBtn', 'openProBtn2'], 'closeProBtn', 'proModal');
   bindModal(['openRubricBtn'], 'closeRubricBtn', 'rubricModal');
 })();
